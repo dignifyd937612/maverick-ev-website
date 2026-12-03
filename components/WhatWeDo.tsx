@@ -32,7 +32,7 @@ export default function WhatWeDo() {
             >
               <span
                 aria-hidden="true"
-                className={`absolute -top-3 h-[14px] w-[14px] rounded-full bg-[#94C744] max-[1024px]:hidden ${index === 0 ? "-left-[2px]" : "left-[10px]"}`}
+                className={`absolute -top-[8px] h-[14px] w-[14px] rounded-full bg-[#94C744] max-[1024px]:hidden ${index === 0 ? "-left-[2px]" : "left-[10px]"}`}
               />
               <p className="mb-5 font-body text-[16px] font-semibold leading-[1.8571428571] text-[#6A9A1E]">
                 {item.number}

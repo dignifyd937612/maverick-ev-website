@@ -10,7 +10,7 @@ export default function AboutMaverick() {
           About Maverick
         </p>
         <h2 className="m-0 max-w-[1100px] font-heading text-[60px] font-semibold leading-[65px] text-[#0A0C07] max-[1024px]:text-[40px] max-[1024px]:leading-[45px] max-[767px]:text-[25px] max-[767px]:leading-[30px]">
-          An EV technology and infrastructure company, built for what comes next.
+          An EV technology and infrastructure <span className="text-[#94C744]">company, built for what comes next.</span>
         </h2>
         <div className="mt-[50px] grid grid-cols-4 max-[1024px]:grid-cols-2 max-[767px]:mt-5 max-[767px]:grid-cols-1">
           {values.map((value, index) => (
