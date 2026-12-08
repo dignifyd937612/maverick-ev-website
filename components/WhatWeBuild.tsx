@@ -1,4 +1,5 @@
 import Link from "next/link";
+import FadeInUp from "@/components/FadeInUp";
 
 const solutions = [
   {
@@ -28,9 +29,11 @@ export default function WhatWeBuild() {
               <p className="mb-5 flex items-center gap-2 font-body text-[12px] font-semibold leading-[1.5] tracking-[2.5px] text-[#6A9A1E] uppercase before:h-[7px] before:w-[7px] before:shrink-0 before:rounded-full before:bg-[#94C744] before:content-[''] max-[767px]:mb-[15px]">
                 Solutions
               </p>
-              <h2 className="m-0 font-heading text-[60px] font-semibold leading-[65px] text-white max-[1024px]:text-[40px] max-[1024px]:leading-[45px] max-[767px]:text-[25px] max-[767px]:leading-[30px]">
-                What We Build
-              </h2>
+              <FadeInUp delay={0.1}>
+                <h2 className="m-0 font-heading text-[60px] font-semibold leading-[65px] text-white max-[1024px]:text-[40px] max-[1024px]:leading-[45px] max-[767px]:text-[25px] max-[767px]:leading-[30px]">
+                  What We Build
+                </h2>
+              </FadeInUp>
             </div>
             <p className="m-0 p-[10px] text-right font-body text-[16px] font-normal leading-[1.8571428571] text-white max-[767px]:text-left">
               Two solution pillars. One integrated EV ecosystem.

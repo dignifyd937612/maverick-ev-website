@@ -1,4 +1,5 @@
 import Link from "next/link";
+import FadeInUp from "@/components/FadeInUp";
 
 const partnershipTypes = [
   { number: "01", title: "Software Partnerships", text: "For technology and software collaboration." },
@@ -17,11 +18,14 @@ export default function PartnershipCallout() {
           <p className="mb-5 flex items-center gap-2 font-body text-[12px] font-semibold leading-[1.5] tracking-[2.5px] text-[#94C744] uppercase before:h-[7px] before:w-[7px] before:shrink-0 before:rounded-full before:bg-[#94C744] before:content-[''] max-[767px]:mb-[15px] max-[767px]:text-[11px]">
             Corporate + Government
           </p>
+
+          <FadeInUp delay={0.1}>
           <h2 className="m-0 max-w-[850px] font-heading text-[60px] font-semibold leading-[1.08] text-white max-[1024px]:text-[40px] max-[1024px]:leading-[45px] max-[767px]:text-[25px] max-[767px]:leading-[30px]">
             Let&apos;s Build the
             <br />
             <span className="text-[#94C744]">EV Ecosystem Together..</span>
           </h2>
+          </FadeInUp>
 
           <div className="mt-[50px] grid grid-cols-3 gap-4 max-[767px]:mt-[25px] max-[767px]:grid-cols-1">
             {partnershipTypes.map((item) => (

@@ -1,3 +1,4 @@
+import FadeInUp from "@/components/FadeInUp";
 const items = [
   { number: "01", title: "Infrastructure", description: "Charging networks and physical EV infrastructure." },
   { number: "02", title: "Infrastructure", description: "Charging networks and physical EV infrastructure." },
@@ -14,11 +15,14 @@ export default function WhatWeDo() {
             <p className="mb-5 flex items-center gap-2 font-body text-[12px] font-semibold leading-[1.5] tracking-[2.5px] text-[#6A9A1E] uppercase before:h-[7px] before:w-[7px] before:shrink-0 before:rounded-full before:bg-[#94C744] before:content-[''] max-[767px]:mb-[15px]">
               What We Do
             </p>
+
+             <FadeInUp delay={0.1}>
             <h2 className="m-0 font-heading text-[60px] font-semibold leading-[65px] text-[#0A0C07] max-[1024px]:text-[40px] max-[1024px]:leading-[45px] max-[767px]:text-[25px] max-[767px]:leading-[30px]">
               EV Infrastructure. Hardware.
               <br />
               Software. <span className="text-[#6A9A1E]">Built to Work Together.</span>
             </h2>
+            </FadeInUp>
             <p className="mt-5 mb-0 font-body text-[16px] font-normal leading-[1.8571428571] text-[#52525B]">
               Maverick EV brings together technology, infrastructure and operational models to help organisations participate in the growing EV ecosystem — end to end.
             </p>

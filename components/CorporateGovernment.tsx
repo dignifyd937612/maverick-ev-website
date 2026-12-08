@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import FadeInUp from "@/components/FadeInUp";
 
 const audiences = [
   { number: "01", title: "Corporate", text: "EV infrastructure and fleet technology for corporate organisations." },
@@ -19,9 +20,11 @@ export default function CorporateGovernment() {
             <p className="mb-5 flex items-center gap-2 font-body text-[12px] font-semibold leading-[1.5] tracking-[2.5px] text-[#94C744] uppercase before:h-[7px] before:w-[7px] before:shrink-0 before:rounded-full before:bg-[#94C744] before:content-[''] max-[767px]:mb-[15px] max-[767px]:text-[11px]">
               Corporate + Government
             </p>
+            <FadeInUp delay={0.1}>
             <h2 className="m-0 max-w-[850px] font-heading text-[60px] font-semibold leading-[1.08] text-white max-[1024px]:text-[40px] max-[1024px]:leading-[45px] max-[767px]:text-[25px] max-[767px]:leading-[30px]">
               Built for Organisations Ready to <span className="text-[#94C744]">Scale EV Adoption.</span>
             </h2>
+            </FadeInUp>
 
             <div className="mt-[35px] border-t border-[#A1A1AA2E]">
               {audiences.map((item) => (

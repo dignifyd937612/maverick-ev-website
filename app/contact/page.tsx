@@ -1,8 +1,7 @@
 
 "use client";
 
-import { type FormEvent } from "react";
-import Link from "next/link";
+import { useState, type FormEvent } from "react";
 import Header from "@/components/Header";
 import SiteFooter from "@/components/SiteFooter";
 import { motion } from "motion/react";
@@ -110,28 +109,98 @@ function SocialIcon({
 }
 
 export default function ContactPage() {
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [successMessage, setSuccessMessage] = useState("");
+  const [errorMessage, setErrorMessage] = useState("");
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
-    const form = new FormData(event.currentTarget);
-    const entries = [
-      ["Name", form.get("name")],
-      ["Company", form.get("company")],
-      ["Email", form.get("email")],
-      ["Phone", form.get("phone")],
-      ["Organisation Type", form.get("organisationType")],
-      ["Enquiry Type", form.get("enquiryType")],
-      ["Message", form.get("message")],
-    ];
+    const formElement = event.currentTarget;
+    const formData = new FormData(formElement);
 
-    const body = entries
-      .map(([label, value]) => `${label}: ${value || ""}`)
-      .join("\n");
+    const payload = {
+      name: String(formData.get("name") ?? "").trim(),
+      email: String(formData.get("email") ?? "").trim(),
+      phone: String(formData.get("phone") ?? "").trim(),
+      message: String(formData.get("message") ?? "").trim(),
+      organisationType: String(formData.get("organisationType") ?? ""),
+      enquiryType: String(formData.get("enquiryType") ?? ""),
+    };
 
-    window.location.href = `mailto:hello@maverickev.com?subject=${encodeURIComponent(
-      "Maverick EV enquiry",
-    )}&body=${encodeURIComponent(body)}`;
-  };
+    setIsSubmitting(true);
+    setSuccessMessage("");
+    setErrorMessage("");
+
+    try {
+      const API_BASE_URL =
+        process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/$/, "");
+
+      if (!API_BASE_URL) {
+        throw new Error(
+          "API URL is not configured. Please check your .env.local file."
+        );
+      }
+
+      const response = await fetch(`${API_BASE_URL}/api/contact`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(payload),
+      });
+
+      const responseText = await response.text();
+
+      let result: {
+        success?: boolean;
+        message?: string;
+        error?: string;
+        errors?: {
+          field?: string;
+          message?: string;
+        }[];
+      } = {};
+
+      try {
+        result = responseText ? JSON.parse(responseText) : {};
+      } catch {
+        result = { message: responseText };
+      }
+
+      if (!response.ok || result.success === false) {
+        const validationErrors = result.errors
+          ?.map((item) =>
+            item.field
+              ? `${item.field}: ${item.message}`
+              : item.message
+          )
+          .filter(Boolean);
+
+        throw new Error(
+          validationErrors?.length
+            ? validationErrors.join(" | ")
+            : result.message ||
+                result.error ||
+                `Request failed with status ${response.status}`
+        );
+      }
+
+      setSuccessMessage(
+        result.message || "Your enquiry has been submitted successfully."
+      );
+
+      formElement.reset();
+    } catch (error) {
+      setErrorMessage(
+        error instanceof Error
+          ? error.message
+          : "Something went wrong. Please try again."
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
+  }
 
   return (
     <>
@@ -229,6 +298,7 @@ export default function ContactPage() {
                           id="contact-name"
                           name="name"
                           type="text"
+                          required
                           placeholder="Your full name"
                           className={fieldClass}
                         />
@@ -272,7 +342,7 @@ export default function ContactPage() {
                           htmlFor="contact-phone"
                           className="mb-0 block font-body text-[12px] font-normal uppercase leading-[18px] tracking-[2px] text-white"
                         >
-                          Phone*
+                          Phone *
                         </label>
                         <input
                           id="contact-phone"
@@ -351,12 +421,14 @@ export default function ContactPage() {
                           htmlFor="contact-message"
                           className="mb-0 block font-body text-[12px] font-normal uppercase leading-[18px] tracking-[2px] text-white"
                         >
-                          Message
+                          Message *
                         </label>
                         <textarea
                           id="contact-message"
                           name="message"
                           rows={4}
+                          required
+                          minLength={10}
                           placeholder="Tell us about your project or requirement"
                           className="min-h-[80px] w-full resize-y rounded-none border-0 border-b border-[#FFFFFF3B] bg-white px-[14px] py-[5px] font-body text-[14px] font-normal leading-[1.4] text-[#0A0C07] outline-none placeholder:text-[#808285] focus:border-[#94C744] focus:ring-0"
                         />
@@ -365,10 +437,31 @@ export default function ContactPage() {
                       <div className="col-span-2 px-[5px] max-[767px]:col-span-1">
                         <button
                           type="submit"
-                          className="flex min-h-[33px] w-full items-center justify-center rounded-full border-0 bg-[#6A9A1E] px-6 py-0 font-body text-[16px] font-normal leading-none text-white transition-colors duration-300 hover:bg-[#94C744]"
+                          disabled={isSubmitting}
+                          className="flex min-h-[33px] w-full items-center justify-center rounded-full border-0 bg-[#6A9A1E] px-6 py-0 font-body text-[16px] font-normal leading-none text-white transition-colors duration-300 hover:bg-[#94C744] disabled:cursor-not-allowed disabled:opacity-60"
                         >
-                          Submit Enquiry →
+                          {isSubmitting
+                            ? "Submitting..."
+                            : "Submit Enquiry →"}
                         </button>
+
+                        {successMessage && (
+                          <p
+                            role="status"
+                            className="mt-3 text-sm text-green-400"
+                          >
+                            {successMessage}
+                          </p>
+                        )}
+
+                        {errorMessage && (
+                          <p
+                            role="alert"
+                            className="mt-3 text-sm text-red-400"
+                          >
+                            {errorMessage}
+                          </p>
+                        )}
                       </div>
                     </form>
                   </div>

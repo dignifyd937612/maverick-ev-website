@@ -1,5 +1,5 @@
 "use client";
-
+import FadeInUp from "@/components/FadeInUp";
 import Link from "next/link";
 import { useState } from "react";
 
@@ -36,11 +36,13 @@ export default function ChargingInfrastructure() {
             <p className="mb-5 flex items-center gap-2 font-body text-[12px] font-semibold leading-[1.5] tracking-[2.5px] text-[#94C744] uppercase before:h-[7px] before:w-[7px] before:shrink-0 before:rounded-full before:bg-[#94C744] before:content-[''] max-[767px]:mb-[15px] max-[767px]:text-[11px]">
               01 — EV Charging Infrastructure
             </p>
+             <FadeInUp delay={0.1}>
             <h2 className="m-0 font-heading text-[60px] font-semibold leading-[1.08] text-white max-[1024px]:text-[40px] max-[1024px]:leading-[45px] max-[767px]:text-[25px] max-[767px]:leading-[30px]">
               Charging Infrastructure, Built
               <br />
               <span className="text-[#94C744]">Built to Work Together.</span>
             </h2>
+            </FadeInUp>
             <p className="mt-5 mb-0 max-w-[760px] font-body text-[16px] font-normal leading-[1.5] text-[#A1A1AA] max-[767px]:text-[14px] max-[767px]:leading-[1.6]">
               One complete charging infrastructure offering — structured three ways. These are operating models, not products: different ways to own, run and grow an EV charging business.
             </p>

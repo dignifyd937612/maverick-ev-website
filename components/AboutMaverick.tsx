@@ -1,4 +1,5 @@
 import Link from "next/link";
+import FadeInUp from "@/components/FadeInUp";
 
 const values = ["Vision", "Capability", "Execution", "Partnership"];
 
@@ -9,9 +10,11 @@ export default function AboutMaverick() {
         <p className="mb-5 flex items-center gap-2 font-body text-[12px] font-semibold leading-[1.5] tracking-[2.5px] text-[#6A9A1E] uppercase before:h-[7px] before:w-[7px] before:shrink-0 before:rounded-full before:bg-[#94C744] before:content-[''] max-[767px]:mb-[15px] max-[767px]:text-[11px]">
           About Maverick
         </p>
+        <FadeInUp delay={0.1}>
         <h2 className="m-0 max-w-[1100px] font-heading text-[60px] font-semibold leading-[65px] text-[#0A0C07] max-[1024px]:text-[40px] max-[1024px]:leading-[45px] max-[767px]:text-[25px] max-[767px]:leading-[30px]">
           An EV technology and infrastructure <span className="text-[#94C744]">company, built for what comes next.</span>
         </h2>
+        </FadeInUp>
         <div className="mt-[50px] grid grid-cols-4 max-[1024px]:grid-cols-2 max-[767px]:mt-5 max-[767px]:grid-cols-1">
           {values.map((value, index) => (
             <article key={value} className="m-[10px] border-t-2 border-[#A1A1AA] p-[10px] pr-[10px] pl-0 transition-colors duration-300 hover:border-[#94C744] max-[767px]:mx-0">
