@@ -52,7 +52,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.7, ease: "easeOut", delay: 0.1 }}
+            transition={{ duration: 0.7, ease: "easeOut", delay: 0.2 }}
             className="m-0 mb-5 p-0 font-heading text-[101px] font-bold leading-[105px] text-white uppercase max-[1024px]:text-[50px] max-[1024px]:leading-[55px] max-[767px]:text-[30px] max-[767px]:leading-[35px]"
           >
             Building the
@@ -62,7 +62,7 @@ export default function Hero() {
             </span>
             <br />
             the Electric Future.
-          </motion.h2>
+          </motion.h2>        
 
           <p className="m-0 mb-5 font-body text-[16px] font-normal leading-[1.5] text-maverick-accent">
             End-to-end EV infrastructure and technology solutions built for
